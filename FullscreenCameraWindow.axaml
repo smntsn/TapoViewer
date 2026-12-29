@@ -1,0 +1,122 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:TapoViewer.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+        x:Class="TapoViewer.FullscreenCameraWindow"
+        x:DataType="vm:CameraViewModel"
+        Title="Tapo Kamera İzleyici - Tam Ekran"
+        Icon="/Assets/app-icon.png"
+        WindowState="Maximized">
+
+    <Grid>
+        <Border Background="#000000" CornerRadius="0">
+            <Grid>
+                <Image x:Name="FullscreenImage" Source="{Binding Image}"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       PointerPressed="Image_PointerPressed"
+                       PointerMoved="Image_PointerMoved"
+                       PointerReleased="Image_PointerReleased"
+                       PointerWheelChanged="Image_PointerWheelChanged"/>
+
+                <!-- Alt sol bilgi çubuğu -->
+                <Border VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                        Margin="20" Background="#AA000000" CornerRadius="10" Padding="10 6"
+                        BoxShadow="0 6 18 0 #66000000">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock x:Name="FullscreenIp" Foreground="White"
+                                   FontSize="16" FontWeight="Bold"/>
+                        <TextBlock x:Name="FullscreenStatus" Foreground="#00FF00"
+                                   FontSize="14"/>
+                        <TextBlock x:Name="FullscreenRecording" Foreground="#FF4444"
+                                   FontSize="14" FontWeight="Bold"/>
+                        <TextBlock x:Name="FullscreenZoom" Foreground="#FFFFFF"
+                                   FontSize="12"
+                                   IsVisible="False"
+                                   ToolTip.Tip="{DynamicResource L_Fullscreen_ZoomTip}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Kayıt bildirimi (üst orta) -->
+                <Border HorizontalAlignment="Center" VerticalAlignment="Top"
+                        Margin="20" MaxWidth="720"
+                        Background="#E616283D" BorderBrush="#2D6CDF" BorderThickness="1"
+                        CornerRadius="10" Padding="12 8"
+                        BoxShadow="0 8 24 0 #66000000"
+                        Cursor="Hand"
+                        IsVisible="{Binding ShowCaptureLink}"
+                        PointerPressed="CaptureLinkFullscreen_PointerPressed"
+                        ToolTip.Tip="{DynamicResource L_Tip_CaptureOpenFolder}">
+                    <StackPanel Spacing="4">
+                        <TextBlock x:Name="FullscreenCaptureTitle"
+                                   Foreground="#7FD4FF"
+                                   FontSize="14" FontWeight="Bold"/>
+                        <TextBlock x:Name="FullscreenCaptureLink"
+                                   Foreground="#E0F0FF"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock Text="{DynamicResource L_Capture_OpenFolder}"
+                                   Foreground="#4FC3F7"
+                                   FontSize="12" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Alt sağ kontrol çubuğu -->
+                <Border HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Margin="20" Background="#AA000000" CornerRadius="10" Padding="10"
+                        BoxShadow="0 6 18 0 #66000000">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="{DynamicResource L_Snapshot}"
+                                Classes="btn"
+                                MinWidth="100" Height="40" Padding="10 6"
+                                FontSize="13"
+                                ToolTip.Tip="{DynamicResource L_Tip_Snapshot}"
+                                Click="SnapshotFullscreen_Click"/>
+                        <Button Content="{DynamicResource L_RecordStart}"
+                                Classes="btn"
+                                MinWidth="130" Height="40" Padding="10 6"
+                                FontSize="13"
+                                ToolTip.Tip="{DynamicResource L_Tip_StartRecording}"
+                                IsVisible="{Binding !IsRecording}"
+                                Click="RecordFullscreen_Click"/>
+                        <Button Content="{DynamicResource L_Stop}"
+                                Classes="btn danger"
+                                MinWidth="130" Height="40" Padding="10 6"
+                                FontSize="13"
+                                ToolTip.Tip="{DynamicResource L_Tip_StopRecording}"
+                                IsVisible="{Binding IsRecording}"
+                                Click="RecordFullscreen_Click"/>
+                        <Button Content="−" Classes="btn" Width="40" Height="40"
+                                FontSize="18"
+                                ToolTip.Tip="{DynamicResource L_Fullscreen_ZoomOutTip}"
+                                Click="ZoomOutButton_Click"/>
+                        <Button Content="{DynamicResource L_Fullscreen_Reset}" Classes="btn" MinWidth="70" Height="40"
+                                FontSize="12"
+                                ToolTip.Tip="{DynamicResource L_Fullscreen_ResetZoomTip}"
+                                Click="ResetZoomButton_Click"/>
+                        <Button Content="+" Classes="btn" Width="40" Height="40"
+                                FontSize="18"
+                                ToolTip.Tip="{DynamicResource L_Fullscreen_ZoomInTip}"
+                                Click="ZoomInButton_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Spacing="8"
+                            HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="20">
+                    <Button Content="🗗" Classes="btn"
+                            Width="44" Height="40" Padding="0"
+                            FontSize="16"
+                            ToolTip.Tip="{DynamicResource L_Float_TipReturnFloating}"
+                            Click="FloatingWindowButton_Click"/>
+                    <Button Content="{DynamicResource L_CloseFullscreen}"
+                            Classes="btn"
+                            Padding="14 8"
+                            Click="CloseFullscreen_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

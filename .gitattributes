@@ -1,0 +1,22 @@
+# Metin dosyalarında satır sonlarını normalleştir
+* text=auto eol=lf
+
+# Kaynaklar
+*.cs        text diff=csharp
+*.axaml     text
+*.csproj    text
+*.json      text
+*.md        text
+*.yml       text
+
+# İkili dosyalar
+*.png       binary
+*.ico       binary
+*.jpg       binary
+*.jpeg      binary
+*.webp      binary
+*.gif       binary
+*.zip       binary
+*.exe       binary
+*.dll       binary
+*.pdb       binary

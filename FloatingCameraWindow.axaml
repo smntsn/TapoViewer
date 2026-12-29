@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:TapoViewer.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="270"
+        x:Class="TapoViewer.FloatingCameraWindow"
+        x:DataType="vm:CameraViewModel"
+        Title="TapoViewer - Yüzen Video"
+        Icon="/Assets/app-icon.png"
+        WindowDecorations="None"
+        ShowInTaskbar="False"
+        CanResize="False"
+        Width="480" Height="270"
+        MinWidth="240" MinHeight="135"
+        Background="#000000">
+
+    <Window.Styles>
+        <Style Selector="Button.pip">
+            <Setter Property="Width" Value="28"/>
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="2,0,0,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="#77000000"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Opacity" Value="0.9"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.14"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.pip:pointerover">
+            <Setter Property="Opacity" Value="1"/>
+        </Style>
+        <Style Selector="Button.pip:pressed">
+            <Setter Property="Opacity" Value="0.78"/>
+        </Style>
+        <Style Selector="Button.pip.record">
+            <Setter Property="Background" Value="#B91C1C"/>
+        </Style>
+    </Window.Styles>
+
+    <Border x:Name="RootBorder" Background="#000000"
+            BorderBrush="#2D6CDF" BorderThickness="1"
+            BoxShadow="0 0 22 0 #802D6CDF"
+            ClipToBounds="True"
+            PointerPressed="DragArea_PointerPressed">
+        <Grid>
+            <!-- Canlı video (kamera akışına bağlı) -->
+            <Image Source="{Binding Image}" Stretch="Uniform"
+                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                   IsHitTestVisible="False"/>
+
+            <!-- Üst kontrol çubuğu: fare üzerine gelince animasyonla belirir, ayrılınca kaybolur -->
+            <Border x:Name="TopBar" VerticalAlignment="Top" Background="#B0000000" Padding="6,4"
+                    Opacity="0">
+                <Border.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                    </Transitions>
+                </Border.Transitions>
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center"
+                                ClipToBounds="True">
+                        <TextBlock Text="{Binding Ip}" Foreground="White"
+                                   FontSize="12" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Status}" Foreground="#9FE870"
+                                   FontSize="11" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" Spacing="3"
+                                    VerticalAlignment="Center"
+                                    IsVisible="{Binding IsRecording}">
+                            <TextBlock Text="●" Foreground="#FF3B30" FontSize="10"
+                                       VerticalAlignment="Center"
+                                       IsVisible="{Binding IsRecordingBlink}"/>
+                            <TextBlock Text="{Binding RecordingElapsed}" Foreground="#FF6B6B"
+                                       FontSize="11" FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="PinButton" Content="📌" Classes="pip"
+                                Click="Pin_Click"/>
+                        <Button Content="📷" Classes="pip"
+                                ToolTip.Tip="{DynamicResource L_Tip_Snapshot}"
+                                Click="Snapshot_Click"/>
+                        <Button Content="⏺" Classes="pip"
+                                IsVisible="{Binding !IsRecording}"
+                                ToolTip.Tip="{DynamicResource L_Tip_StartRecording}"
+                                Click="Record_Click"/>
+                        <Button Content="⏹" Classes="pip record"
+                                IsVisible="{Binding IsRecording}"
+                                ToolTip.Tip="{DynamicResource L_Tip_StopRecording}"
+                                Click="Record_Click"/>
+                        <Button Content="⛶" Classes="pip"
+                                ToolTip.Tip="{DynamicResource L_Float_TipFullscreen}"
+                                Click="Fullscreen_Click"/>
+                        <Button Content="✕" Classes="pip"
+                                ToolTip.Tip="{DynamicResource L_Float_TipClose}"
+                                Click="Close_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Kayıt/fotoğraf bildirimi (sol alt) -->
+            <Border VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                    Margin="6" MaxWidth="260"
+                    Background="#CC16283D" BorderBrush="#2D6CDF" BorderThickness="1"
+                    CornerRadius="8" Padding="7,4"
+                    BoxShadow="0 4 14 0 #59000000"
+                    Cursor="Hand"
+                    IsVisible="{Binding ShowCaptureLink}"
+                    PointerPressed="CaptureLink_PointerPressed"
+                    ToolTip.Tip="{DynamicResource L_Tip_CaptureOpenFolder}">
+                <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding CaptureNotificationTitle}"
+                               Foreground="#7FD4FF" FontSize="10" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding LastCapturePath}"
+                               Foreground="#E0F0FF" FontSize="9"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{DynamicResource L_Capture_OpenFolder}"
+                               Foreground="#4FC3F7" FontSize="9" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Boyutlandırma tutamacı (sağ alt) -->
+            <Border x:Name="ResizeGrip"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                    Width="20" Height="20" Background="#66000000"
+                    Cursor="BottomRightCorner"
+                    Opacity="0"
+                    ToolTip.Tip="{DynamicResource L_Float_TipResize}"
+                    PointerPressed="ResizeGrip_PointerPressed"
+                    PointerMoved="ResizeGrip_PointerMoved"
+                    PointerReleased="ResizeGrip_PointerReleased"
+                    PointerCaptureLost="ResizeGrip_PointerCaptureLost">
+                <Border.Transitions>
+                    <Transitions>
+                        <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+                    </Transitions>
+                </Border.Transitions>
+                <Path Data="M 8,18 L 18,8 M 13,18 L 18,13 M 3,18 L 18,3"
+                      Stroke="#CCFFFFFF" StrokeThickness="1.5"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

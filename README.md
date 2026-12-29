@@ -1,0 +1,180 @@
+# TapoViewer
+
+**Tapo (TP-Link) RTSP kameraları için modern, çoklu dil destekli masaüstü izleyici.**
+Çoklu görünüm, tam ekran, yüzen (PiP) pencere, kayıt, anlık fotoğraf, ağ taraması ve
+gece/gündüz temaları — tek bir hafif uygulamada.
+
+<p>
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2ea44f">
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4">
+  <img alt="Avalonia" src="https://img.shields.io/badge/Avalonia-12.2-8A2BE2">
+  <img alt="Lisans" src="https://img.shields.io/badge/license-MIT-blue">
+  <a href="../../releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/smntsn/TapoViewer?label=indir"></a>
+</p>
+
+![TapoViewer ana pencere](docs/screenshots/main-dark.png)
+
+---
+
+## İndirme
+
+Derlenmiş paketler (self-contained, .NET kurulumu gerektirmez):
+
+| Platform | Dosya | Not |
+| --- | --- | --- |
+| Windows x64 | [`TapoViewer-1.0.0-win-x64.zip`](../../releases/latest) | `TapoViewer.exe` olarak çalıştırın |
+| Linux x64 | [`TapoViewer-1.0.0-linux-x64.zip`](../../releases/latest) | `chmod +x TapoViewer` sonra çalıştırın |
+
+> Paketler [Releases](../../releases/latest) sayfasındadır. ffmpeg/ffprobe ayrıca kurulmalıdır (aşağıya bakın).
+
+---
+
+## Ekran görüntüleri
+
+| Açık tema | Dil seçimi |
+| --- | --- |
+| ![Açık tema](docs/screenshots/main-light.png) | ![Dil menüsü](docs/screenshots/language-menu.png) |
+
+| Tam ekran | Yüzen pencere (PiP) |
+| --- | --- |
+| ![Tam ekran](docs/screenshots/fullscreen.png) | ![Yüzen pencere](docs/screenshots/floating.png) |
+
+> Ekran görüntülerindeki kamera kareleri gizlilik için bulanıklaştırılmıştır.
+
+---
+
+## Özellikler
+
+- **Çoklu kamera görünümü** — kart tabanlı grid, kartları yakınlaştırma (%80–%200).
+- **Canlı RTSP akışı** — ffmpeg ile TCP üzerinden düşük gecikmeli görüntü; kare düşünce otomatik yeniden bağlanma yok, akış durumu kart üzerinde gösterilir.
+- **Tam ekran** — karta tıklayın; fare tekerleği ile zoom, sürükleyerek gezinme, `+ / -` tuşları, "Orijinal" ile sıfırlama.
+- **Yüzen (PiP) pencere** — her zaman üstte, sabitlenebilir, konumu/boyutu hatırlanan, tam ekran ile tek tıkla geçiş.
+- **Video kaydı (MP4)** — tek tuşla kayıt; Tapo'nun `pcm_alaw` sesi otomatik AAC'ye çevrilir.
+- **Anlık fotoğraf (JPG)** — hızlı yakalama, kayıt bildirimine tıklayınca klasörde gösterilir.
+- **Ağ taraması** — alt ağdaki RTSP (554) kameraları bulur, ilerleme/iptal ve otomatik listeye ekleme.
+- **11 arayüz dili** — canlı değişim, sistem dili varsayılanı, kalıcı seçim:
+
+  🇬🇧 English · 🇨🇳 中文 · 🇮🇳 हिन्दी · 🇪🇸 Español · 🇫🇷 Français · 🇸🇦 العربية ·
+  🇧🇩 বাংলা · 🇵🇹 Português · 🇷🇺 Русский · 🇵🇰 اردو · 🇹🇷 Türkçe
+- **Gece/gündüz teması** — güneşten aya dönen "sunset" sahneli anahtar; tema kalıcı.
+- **Arayüz efektleri** — cam (glass) paneller, yumuşak gölgeler, akıcı geçişler; Windows'ta acrylic bulanıklık.
+- **Bayraklı dil menüsü** — wireframe dünya düğmesiyle açılan, seçili dili işaretleyen açılır menü.
+- **Dayanıklılık** — akış koptuğunda, tarama sırasında ve açılışta çökme/donma yok; hatalar loglanır.
+- **Ayarlar** — kullanıcı/şifre, son bulunan IP'ler, tema, dil, yüzen pencere geometrisi JSON'da saklanır.
+
+---
+
+## Gereksinimler
+
+- **ffmpeg + ffprobe** (PATH'te veya yaygın kurulum klasörlerinde)
+  - Windows: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) ya da `winget install ffmpeg`
+  - Ubuntu/Debian: `sudo apt install ffmpeg`
+  - Fedora: `sudo dnf install ffmpeg`
+  - Arch: `sudo pacman -S ffmpeg`
+- Windows 10/11 x64 veya modern bir Linux masaüstü (X11/Wayland; paket X11 kütüphanelerine ihtiyaç duyar: `libx11-6 libice6 libsm6 libfontconfig1 libxrandr2`).
+- Kamera: Tapo C200/C220 (veya RTSP destekli herhangi bir Tapo modeli).
+
+---
+
+## Kullanım
+
+1. Uygulamayı açın; kullanıcı adı ve şifreyi girin (Tapo hesabı, ör. `administrator`).
+2. **Alt Ağ** seçip **IP Tara** ile ağdaki kameraları bulun; bulunanlar otomatik olarak listeye eklenir.
+3. Karta tıklayın: **tam ekran**. Karttaki düğmeler: `Fotoğraf`, `Kayıt`, `Yüzen`, `Kaldır`.
+4. Sağ alttaki dünya simgesiyle dili, güneş/ay anahtarıyla temayı değiştirin.
+
+| Kısayol / Hareket | İşlev |
+| --- | --- |
+| Karta tıklama | Tam ekran |
+| Fare tekerleği (tam ekran) | Zoom |
+| Sürükleme (tam ekran) | Pan |
+| `+` / `-` | Zoom in / out |
+| `Orijinal` düğmesi | Zoom ve pan sıfırlama |
+| Yüzen pencerede üzerine gelme | Kontrol çubuğunu gösterir |
+| `📌` | Her zaman üstte sabitleme |
+
+---
+
+## Ayarlar ve dosya konumları
+
+| Platform | Ayarlar | Loglar | Kayıtlar |
+| --- | --- | --- | --- |
+| Windows | `%APPDATA%\TapoViewer\settings.json` | `%APPDATA%\TapoViewer\logs\` | `%USERPROFILE%\Pictures\TapoViewer\` |
+| Linux | `~/.local/share/TapoViewer/settings.json` | `~/.local/share/TapoViewer/logs/` | `~/Pictures/TapoViewer/` |
+
+---
+
+## Kaynaktan derleme
+
+```bash
+git clone https://github.com/smntsn/TapoViewer.git
+cd TapoViewer
+dotnet build -c Release
+dotnet run -c Release
+```
+
+### Paketleme
+
+```bash
+# Windows x64
+dotnet publish -c Release -r win-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:DebugType=None -o dist/win-x64
+
+# Linux x64
+dotnet publish -c Release -r linux-x64 --self-contained true \
+  -p:PublishSingleFile=true -p:DebugType=None -o dist/linux-x64
+```
+
+---
+
+## Proje yapısı
+
+```
+TapoViewer/
+├─ App.axaml(.cs)            # tema kaynakları, global stiller
+├─ MainWindow.axaml(.cs)     # ana pencere, kartlar, dil menüsü, overlay'ler
+├─ FloatingCameraWindow.*    # yüzen (PiP) pencere
+├─ FullscreenCameraWindow.*  # tam ekran pencere
+├─ ConfirmDialog.cs          # onay penceresi
+├─ Controls/
+│  ├─ AdaptiveButtonBar.cs   # dile göre genişleyen kart buton çubuğu
+│  └─ ThemeSwitch.cs         # sunset sahneli gece/gündüz anahtarı
+├─ Localization/*.json       # 11 dilde arayüz metinleri
+├─ Services/
+│  ├─ LocalizationService.cs # dil yönetimi + canlı değişim
+│  ├─ SettingsService.cs     # JSON ayarlar
+│  ├─ NetworkDiscoveryService.cs
+│  ├─ FFmpegService.cs / FFprobeService.cs / RecordingService.cs
+│  └─ LoggerService.cs
+├─ ViewModels/
+└─ Assets/                   # uygulama simgesi, bayraklar
+```
+
+---
+
+## English (summary)
+
+TapoViewer is a cross-platform desktop viewer for Tapo (TP-Link) RTSP cameras built with
+.NET 10 and Avalonia. It provides a multi-camera grid, a fullscreen viewer with
+zoom/pan, an always-on-top Picture-in-Picture window, MP4 recording, JPG snapshots,
+LAN discovery, 11 UI languages with live switching, and dark/light themes with a
+sunset-styled day/night switch.
+
+**Requirements:** ffmpeg/ffprobe on `PATH`; Windows 10/11 x64 or a modern Linux x64 desktop.
+**Download:** see [Releases](../../releases/latest) for self-contained `win-x64` and `linux-x64` packages.
+**Build:** `dotnet build -c Release` and `dotnet run -c Release`.
+
+Settings are stored in `%APPDATA%\TapoViewer\settings.json` (Windows) or
+`~/.local/share/TapoViewer/settings.json` (Linux); captures go to `Pictures/TapoViewer`.
+
+---
+
+## Sorumluluk reddi
+
+Bu proje TP-Link/Tapo ile bağlantılı değildir; bağımsız bir topluluk çalışmasıdır.
+Kameralarınızı yalnızca yetkili olduğunuz ağlarda kullanın. Varsayılan kimlik bilgileri
+kaynak kodda saklanmaz; ayarlar yerel olarak tutulur.
+
+## Lisans
+
+[MIT](LICENSE) © 2026 smntsn

@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+*.user
+*.suo
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Avalonia.NET.Xbf/
+*.zip

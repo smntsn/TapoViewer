@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>TapoViewer</AssemblyName>
+    <RootNamespace>TapoViewer</RootNamespace>
+
+    <!-- Sürüm bilgisi (başlıkta ve derleme paketlerinde kullanılır) -->
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>TapoViewer</Product>
+    <Description>Tapo (TP-Link) RTSP kameraları için çoklu görünüm, kayıt, anlık fotoğraf ve çoklu dil destekli masaüstü izleyici.</Description>
+    <Authors>TapoViewer</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+
+    <!-- Platformdan bağımsız ölçekleme/çizim ayarları -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- Uygulama simgesi yalnızca Windows derlemelerinde gömülür; Linux'ta .ico kullanılmaz. -->
+    <ApplicationIcon Condition="$([MSBuild]::IsOSPlatform('Windows'))">Assets/app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+    <EmbeddedResource Include="Localization/*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+  </ItemGroup>
+
+</Project>

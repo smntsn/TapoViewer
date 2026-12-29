@@ -1,0 +1,186 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TapoViewer.App"
+             RequestedThemeVariant="Dark">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- Gece (koyu) tema -->
+                <ResourceDictionary x:Key="Dark">
+                    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#E60B1220" Offset="0"/>
+                        <GradientStop Color="#E6111D30" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#D9162133"/>
+                    <SolidColorBrush x:Key="PanelBorderBrush" Color="#33415A"/>
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#E6192438"/>
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#2D3C55"/>
+                    <SolidColorBrush x:Key="VideoBackgroundBrush" Color="#0D1522"/>
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F0F6FC"/>
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#9DA9BA"/>
+                    <SolidColorBrush x:Key="AccentBrush" Color="#58A6FF"/>
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#332F81F7"/>
+                    <SolidColorBrush x:Key="AccentBorderBrush" Color="#4C58A6FF"/>
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#FF7B72"/>
+                    <SolidColorBrush x:Key="CaptureBackgroundBrush" Color="#F016283D"/>
+                    <SolidColorBrush x:Key="CaptureBorderBrush" Color="#2D6CDF"/>
+                    <SolidColorBrush x:Key="CaptureTitleBrush" Color="#7FD4FF"/>
+                    <SolidColorBrush x:Key="CaptureTextBrush" Color="#E0F0FF"/>
+                    <SolidColorBrush x:Key="CaptureLinkBrush" Color="#4FC3F7"/>
+                    <SolidColorBrush x:Key="FieldBackgroundBrush" Color="#0D1522"/>
+                </ResourceDictionary>
+
+                <!-- Gündüz (açık) tema -->
+                <ResourceDictionary x:Key="Light">
+                    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+                        <GradientStop Color="#E6F7F9FC" Offset="0"/>
+                        <GradientStop Color="#E6EAF2FB" Offset="1"/>
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#E6FFFFFF"/>
+                    <SolidColorBrush x:Key="PanelBorderBrush" Color="#D0D9E4"/>
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#F7FFFFFF"/>
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#D0D9E4"/>
+                    <SolidColorBrush x:Key="VideoBackgroundBrush" Color="#DCE3ED"/>
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#1F2328"/>
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#59636E"/>
+                    <SolidColorBrush x:Key="AccentBrush" Color="#0969DA"/>
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#E6EDF7FF"/>
+                    <SolidColorBrush x:Key="AccentBorderBrush" Color="#B6D4F8"/>
+                    <SolidColorBrush x:Key="ErrorBrush" Color="#CF222E"/>
+                    <SolidColorBrush x:Key="CaptureBackgroundBrush" Color="#F2EAF4FF"/>
+                    <SolidColorBrush x:Key="CaptureBorderBrush" Color="#0969DA"/>
+                    <SolidColorBrush x:Key="CaptureTitleBrush" Color="#0550AE"/>
+                    <SolidColorBrush x:Key="CaptureTextBrush" Color="#1F2328"/>
+                    <SolidColorBrush x:Key="CaptureLinkBrush" Color="#0969DA"/>
+                    <SolidColorBrush x:Key="FieldBackgroundBrush" Color="#F0F4F9"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Cam efektli panel (üst araç çubuğu, alt yakınlaştırma çubuğu, bilgi kutuları) -->
+        <Style Selector="Border.glass-panel">
+            <Setter Property="Background" Value="{DynamicResource PanelBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="BoxShadow" Value="0 6 20 0 #33000000"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.25"/>
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.25"/>
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <!-- Genel amaçlı efektli buton -->
+        <Style Selector="Button.btn">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.15"/>
+                    <BrushTransition Property="Background" Duration="0:0:0.18"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.btn:pointerover">
+            <Setter Property="Opacity" Value="0.94"/>
+        </Style>
+        <Style Selector="Button.btn:pressed">
+            <Setter Property="Opacity" Value="0.82"/>
+        </Style>
+
+        <!-- Kamera kartı eylem butonları: genişlik içeriğe (simge + yazı) göre otomatik ayarlanır,
+             içerik buton içinde yatay/dikey ortalanır. Uzun dillerde butonlar genişler, kısa dillerde daralır. -->
+        <Style Selector="Button.card-action">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinWidth" Value="0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Kırmızı kayıt / kaldır butonları -->
+        <Style Selector="Button.btn.danger">
+            <Setter Property="Background" Value="#B91C1C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.btn.danger:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#DC2626"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DC2626"/>
+        </Style>
+        <Style Selector="Button.btn.danger:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#991B1B"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Gece / gündüz modu düğmesi -->
+        <Style Selector="Button.btn.theme-toggle">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style Selector="Button.btn.theme-toggle:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        </Style>
+
+        <!-- Dil seçimi açılır düğmesi -->
+        <Style Selector="Button.btn.language-toggle">
+            <Setter Property="Background" Value="{DynamicResource FieldBackgroundBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="Button.btn.language-toggle:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}"/>
+        </Style>
+        <Style Selector="Button.btn.language-toggle:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentBorderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        </Style>
+
+        <!-- Dil menüsü satırları -->
+        <Style Selector="Button.language-item">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="8 7"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.14"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.language-item:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="Button.language-item:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentBorderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+        <Style Selector="Button.language-item.selected">
+            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+        </Style>
+        <Style Selector="Button.language-item.selected:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentBorderBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+        </Style>
+    </Application.Styles>
+</Application>
