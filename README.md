@@ -69,10 +69,35 @@ Derlenmiş paketler (self-contained, .NET kurulumu gerektirmez):
 - **ffmpeg + ffprobe** (PATH'te veya yaygın kurulum klasörlerinde)
   - Windows: [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) ya da `winget install ffmpeg`
   - Ubuntu/Debian: `sudo apt install ffmpeg`
-  - Fedora: `sudo dnf install ffmpeg`
+  - Fedora: aşağıdaki **Fedora / H.264 notuna** bakın
   - Arch: `sudo pacman -S ffmpeg`
 - Windows 10/11 x64 veya modern bir Linux masaüstü (X11/Wayland; paket X11 kütüphanelerine ihtiyaç duyar: `libx11-6 libice6 libsm6 libfontconfig1 libxrandr2`).
 - Kamera: Tapo C200/C220 (veya RTSP destekli herhangi bir Tapo modeli).
+
+### Fedora / H.264 notu (önemli)
+
+Fedora'nın varsayılan `ffmpeg-free` paketinde patent kısıtları nedeniyle **H.264 çözücü (decoder) yoktur**.
+Bu durumda uygulama "h264 yok" / "Decoder (codec h264) not found" hatası verir. Tam ffmpeg için
+RPM Fusion deposunu ekleyip paketi değiştirin:
+
+```bash
+# 1) RPM Fusion (free) deposunu ekle
+sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm
+
+# 2) ffmpeg-free yerine tam ffmpeg kur (önerilen)
+sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+
+# Alternatif: ffmpeg-free'yi koruyup eksik kodekleri ekle
+# sudo dnf install libavcodec-freeworld
+
+# 3) Doğrula
+ffmpeg -hide_banner -decoders | grep -i h264
+```
+
+Doğrulama çıktısında `h264  H.264 / AVC ...` satırını görmelisiniz. Ardından TapoViewer'ı
+kapatıp yeniden açın (ffmpeg yolu açılışta bir kez taranır).
+
+> Silverblue/Kinoite gibi immutable sistemlerde: `sudo rpm-ostree install ffmpeg` + yeniden başlatma.
 
 ---
 
@@ -161,6 +186,9 @@ LAN discovery, 11 UI languages with live switching, and dark/light themes with a
 sunset-styled day/night switch.
 
 **Requirements:** ffmpeg/ffprobe on `PATH`; Windows 10/11 x64 or a modern Linux x64 desktop.
+On **Fedora**, the default `ffmpeg-free` package lacks the H.264 decoder. Enable RPM Fusion and swap
+the package: `sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm`
+then `sudo dnf swap ffmpeg-free ffmpeg --allowerasing`; verify with `ffmpeg -decoders | grep -i h264`.
 **Download:** see [Releases](../../releases/latest) for self-contained `win-x64` and `linux-x64` packages.
 **Build:** `dotnet build -c Release` and `dotnet run -c Release`.
 
