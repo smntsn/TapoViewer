@@ -9,13 +9,14 @@
     <RootNamespace>TapoViewer</RootNamespace>
 
     <!-- Sürüm bilgisi (başlıkta ve derleme paketlerinde kullanılır) -->
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <FileVersion>1.1.0.0</FileVersion>
     <Product>TapoViewer</Product>
     <Description>Tapo (TP-Link) RTSP kameraları için çoklu görünüm, kayıt, anlık fotoğraf ve çoklu dil destekli masaüstü izleyici.</Description>
-    <Authors>TapoViewer</Authors>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Authors>smntsn</Authors>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <Copyright>Copyright (C) 2026 smntsn</Copyright>
 
     <!-- Platformdan bağımsız ölçekleme/çizim ayarları -->
     <ApplicationManifest>app.manifest</ApplicationManifest>

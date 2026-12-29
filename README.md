@@ -8,9 +8,13 @@ gece/gündüz temaları — tek bir hafif uygulamada.
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-2ea44f">
   <img alt=".NET" src="https://img.shields.io/badge/.NET-10.0-512BD4">
   <img alt="Avalonia" src="https://img.shields.io/badge/Avalonia-12.2-8A2BE2">
-  <img alt="Lisans" src="https://img.shields.io/badge/license-MIT-blue">
+  <a href="LICENSE"><img alt="Lisans: GPLv3" src="docs/badges/gplv3-127x51.png"></a>
   <a href="../../releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/smntsn/TapoViewer?label=indir"></a>
 </p>
+
+> **Lisans: GNU General Public License v3.0 (GPLv3) veya sonrası.**
+> Bu program özgür yazılımdır: kopyalayabilir, değiştirebilir ve dağıtabilirsiniz;
+> ancak türev çalışmalar **aynı GPLv3 lisansıyla açık kaynak** olarak dağıtılmalıdır.
 
 ![TapoViewer ana pencere](docs/screenshots/main-dark.png)
 
@@ -22,8 +26,8 @@ Derlenmiş paketler (self-contained, .NET kurulumu gerektirmez):
 
 | Platform | Dosya | Not |
 | --- | --- | --- |
-| Windows x64 | [`TapoViewer-1.0.0-win-x64.zip`](../../releases/latest) | `TapoViewer.exe` olarak çalıştırın |
-| Linux x64 | [`TapoViewer-1.0.0-linux-x64.zip`](../../releases/latest) | `chmod +x TapoViewer` sonra çalıştırın |
+| Windows x64 | [`TapoViewer-1.1.0-win-x64.zip`](../../releases/latest) | `TapoViewer.exe` olarak çalıştırın |
+| Linux x64 | [`TapoViewer-1.1.0-linux-x64.zip`](../../releases/latest) | `chmod +x TapoViewer` sonra çalıştırın |
 
 > Paketler [Releases](../../releases/latest) sayfasındadır. ffmpeg/ffprobe ayrıca kurulmalıdır (aşağıya bakın).
 
@@ -189,6 +193,10 @@ sunset-styled day/night switch.
 On **Fedora**, the default `ffmpeg-free` package lacks the H.264 decoder. Enable RPM Fusion and swap
 the package: `sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm`
 then `sudo dnf swap ffmpeg-free ffmpeg --allowerasing`; verify with `ffmpeg -decoders | grep -i h264`.
+
+**License:** GNU General Public License v3.0 (or later). This is free software: you may run, study,
+share and modify it, but derivative works must be distributed under the same GPLv3 license with full
+source code. See [LICENSE](LICENSE).
 **Download:** see [Releases](../../releases/latest) for self-contained `win-x64` and `linux-x64` packages.
 **Build:** `dotnet build -c Release` and `dotnet run -c Release`.
 
@@ -205,4 +213,29 @@ kaynak kodda saklanmaz; ayarlar yerel olarak tutulur.
 
 ## Lisans
 
-[MIT](LICENSE) © 2026 smntsn
+<p>
+  <a href="LICENSE"><img alt="GNU GPLv3 - Free as in Freedom" src="docs/badges/gplv3-with-text.png"></a>
+</p>
+
+**TapoViewer, GNU General Public License v3.0 (veya sonrası) ile lisanslanmıştır.**
+Tam lisans metni: [LICENSE](LICENSE) · Resmî metin: <https://www.gnu.org/licenses/gpl-3.0.html>
+
+Bu lisans size şu hakları verir:
+
+- Programı **çalıştırma, inceleme, paylaşma ve değiştirme** özgürlüğü (ticari kullanım dahil).
+- Değiştirilmiş sürümleri **dağıtma** hakkı — ancak:
+  - Türev çalışma **GPLv3 ile** lisanslanmalı ve **tam kaynak kodu** sağlanmalıdır.
+  - Değiştirilen dosyalar ve tarihler açıkça belirtilmelidir.
+  - Lisans metni ve telif bildirimleri korunmalıdır.
+- Dağıtılan ikili dosyalar için **kaynak kodun nereden alınacağı** belirtilmelidir
+  (bu projede: bu depo ve Releases sayfasındaki "Source code" arşivleri).
+
+**Yapamayacaklarınız:** Kodu kapalı kaynak bir ürüne dönüştürmek, GPLv3 dışında bir
+lisansla dağıtmak veya kullanıcıların değiştirilmiş sürümü çalıştırmasını engelleyen
+donanım/yazılım kilitleri koymak (anti-tivoization).
+
+Program **hiçbir garanti olmadan** sunulur ("AS IS"); yazar(lar) kullanımdan doğan
+zararlardan sorumlu tutulamaz.
+
+> Copyright (C) 2026 smntsn — Bu program özgür yazılımdır; GNU Genel Kamu Lisansı'nın
+> (GPLv3) koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.
